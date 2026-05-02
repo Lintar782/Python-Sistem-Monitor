@@ -1,41 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lintar System Monitor</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="container">
-        <h1>Lintar System Dashboard</h1>
-        <p>Data diperbarui setiap 5 detik</p>
+      <h1>Lintar System Dashboard</h1>
+      <p>Data diperbarui setiap 5 detik</p>
 
-        <div class="card-group">
-            <div class="card">
-                <h3>CPU</h3>
-                <h2 id="current-cpu">-</h2>
-            </div>
-            <div class="card">
-                <h3>RAM</h3>
-                <h2 id="current-ram">-</h2>
-            </div>
+      <div class="card-group">
+        <div class="card">
+          <h3>CPU</h3>
+          <h2 id="current-cpu">-</h2>
         </div>
+        <div class="card">
+          <h3>RAM</h3>
+          <h2 id="current-ram">-</h2>
+        </div>
+      </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Waktu</th>
-                    <th>CPU Usage</th>
-                    <th>RAM Usage</th>
-                </tr>
-            </thead>
-            <tbody id="table-body">
-                </tbody>
-        </table>
+      <div style="width: 80%; margin: auto">
+        <canvas id="myChart"></canvas>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>CPU Usage</th>
+            <th>RAM Usage</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
     </div>
 
+    <button id="scan-btn" onclick="manualScan()" style="padding: 10px 20px; cursor: pointer;">
+        🚀 Scan CPU & RAM Sekarang
+    </button>
+    <p id="status-text"></p>
+
     <script src="index.js"></script>
-</body>
+  </body>
 </html>

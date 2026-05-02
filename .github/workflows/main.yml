@@ -1,0 +1,32 @@
+name: Update System Report
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Jalan setiap jam
+  workflow_dispatch: # Bisa dijalankan manual pakai tombol
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v2
+
+      - name: Install Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.x'
+
+      - name: Install Library
+        run: pip install psutil
+
+      - name: Jalankan Scan
+        run: python monitor.py # Script python kamu yang simpan ke JSON
+
+      - name: Commit dan Push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add system_report.json
+          git commit -m "Update data sistem otomatis"
+          git push
